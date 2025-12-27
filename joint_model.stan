@@ -182,8 +182,8 @@ generated quantities {
   corr_matrix[NB] R_nb = multiply_lower_tri_self_transpose(Lcorr);
 
  // Marginalized group probabilities for Biomarkers and RPQ
- int R_pop = 500;                     // MC reps per group per draw
-  array[B, 2, 3] real P_bio_grp = rep_array(0.0, B, 2, K_bio);  // [b,g,category]
+ int R_pop = 500;                     
+  array[B, 2, 3] real P_bio_grp = rep_array(0.0, B, 2, K_bio); 
   array[Q, 2, 3] real P_rpq_grp = rep_array(0.0, Q, 2, K_rpq);
 
   // set at avg age.
@@ -194,9 +194,8 @@ generated quantities {
       int gi = g + 1;                  // index 1 or 2
       vector[3] acc = [0,0,0]';
       for (r in 1:R_pop) {
-        real NDg = normal_rng(alpha_intercept + beta_group * g, 1);  // ND ~ N(mu_g, 1)
+        real NDg = normal_rng(alpha_intercept + beta_group * g, 1);  
         real eta = beta_bio_nd[b] * NDg + beta_age_bio[b] * age_shift_pop;
-        // one draw → tabulate (MC approximates category probs)
         int y = ordered_logistic_rng(eta, cut_points_bio[b]);  // 1..3
         acc[y] += 1;
       }
